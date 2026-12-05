@@ -8,6 +8,7 @@ interface ProfileCompareProps {
     selectedSkills?: string[]
     onClear: () => void
     onBack: () => void
+    onRemove?: (profileId: string) => void
 }
 
 const ProfileCompare = ({
@@ -15,6 +16,7 @@ const ProfileCompare = ({
     selectedSkills = [],
     onClear,
     onBack,
+    onRemove,
 }: ProfileCompareProps) => {
     return (
         <section
@@ -52,6 +54,15 @@ const ProfileCompare = ({
                             selectedSkills={selectedSkills}
                             comparisonMode
                         />
+
+                        {onRemove && (
+                            <button
+                                type="button"
+                                onClick={() => onRemove(person.id)}
+                            >
+                                Remove {person.name} from comparison
+                            </button>
+                        )}
 
                         <div className="profile-compare__timezone">
                             <h3>Timezone / UTC offset</h3>

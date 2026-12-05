@@ -116,20 +116,14 @@ function App() {
     )
 
     function handleCompareToggle(profileId: string) {
-        if (
-            !selectedProfileIds.includes(profileId) &&
-            selectedProfileIds.length >= MAX_COMPARE_PROFILES
-        ) {
-            setComparisonLimitMessage(
-                `You can compare up to ${MAX_COMPARE_PROFILES} developers at a time.`
-            )
-            return
-        }
+        const next = toggleProfileComparison(selectedProfileIds, profileId)
 
-        setComparisonLimitMessage('')
-        setSelectedProfileIds((current) =>
-            toggleProfileComparison(current, profileId)
+        setComparisonLimitMessage(
+            next === selectedProfileIds
+                ? `You can compare up to ${MAX_COMPARE_PROFILES} developers at a time.`
+                : ''
         )
+        setSelectedProfileIds(next)
     }
 
     function clearComparison() {
@@ -331,6 +325,7 @@ function App() {
                                 persons={selectedProfiles}
                                 selectedSkills={criteria.skills}
                                 onClear={clearComparison}
+                                onRemove={handleCompareToggle}
                                 onBack={() => setIsCompareOpen(false)}
                             />
                         ) : (
