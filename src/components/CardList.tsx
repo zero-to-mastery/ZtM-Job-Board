@@ -1,4 +1,3 @@
-
 import React from 'react'
 import Card from './Card'
 import Person from '../interfaces/person'
@@ -25,7 +24,6 @@ const CardList = ({
 
                 return (
                     <Card
-                        comparisonMode
                         key={user.id}
                         user={user}
                         selectedSkills={selectedSkills}

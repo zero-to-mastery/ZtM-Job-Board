@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest'
 import {
     getProfileTimezone,
@@ -8,16 +7,11 @@ import {
 
 describe('toggleProfileComparison', () => {
     it('adds a profile to the selection', () => {
-        expect(toggleProfileComparison(['one'], 'two')).toEqual([
-            'one',
-            'two',
-        ])
+        expect(toggleProfileComparison(['one'], 'two')).toEqual(['one', 'two'])
     })
 
     it('removes an already selected profile', () => {
-        expect(toggleProfileComparison(['one', 'two'], 'one')).toEqual([
-            'two',
-        ])
+        expect(toggleProfileComparison(['one', 'two'], 'one')).toEqual(['two'])
     })
 
     it('blocks selection of a fourth profile', () => {
@@ -28,10 +22,7 @@ describe('toggleProfileComparison', () => {
     })
 
     it('allows another selection after removing a profile', () => {
-        const selected = toggleProfileComparison(
-            ['one', 'two', 'three'],
-            'two'
-        )
+        const selected = toggleProfileComparison(['one', 'two', 'three'], 'two')
 
         expect(toggleProfileComparison(selected, 'four')).toEqual([
             'one',

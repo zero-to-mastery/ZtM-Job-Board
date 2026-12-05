@@ -1,4 +1,3 @@
-
 import React, { act } from 'react'
 import { createRoot, Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -99,18 +98,14 @@ describe('ProfileCompare', () => {
             container.querySelector('a[href="https://github.com/one"]')
         ).not.toBeNull()
         expect(
-            container.querySelector(
-                'a[href="https://linkedin.com/in/one"]'
-            )
+            container.querySelector('a[href="https://linkedin.com/in/one"]')
         ).not.toBeNull()
     })
 
     it('uses country as the timezone fallback when coordinates are absent', () => {
         renderComparison([createPerson('one', 'Developer One')])
 
-        const timezone = container.querySelector(
-            '.profile-compare__timezone'
-        )
+        const timezone = container.querySelector('.profile-compare__timezone')
 
         expect(timezone?.textContent).toContain('India')
     })

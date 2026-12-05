@@ -34,7 +34,7 @@ const Card = ({
             <div
                 id={`person-${id}`}
                 className={`card tc br3 custom--shadow-2 custom--shadow-hover-8 custom--o-95 z-1 ${
-                            comparisonMode ? 'profile-compare__card' : 'ma3 w5'
+                    comparisonMode ? 'profile-compare__card' : 'ma3 w5'
                 }`}
             >
                 <div className="header relative pt3 br2 br--top z-0">
@@ -67,23 +67,27 @@ const Card = ({
                     </h2>
                     <p className="title text-center">{jobTitle}</p>
                     {onCompareToggle && (
-    <button
-        type="button"
-        className={`profile-compare-toggle${
-            isCompareSelected ? ' profile-compare-toggle--selected' : ''
-        }`}
-        aria-pressed={isCompareSelected}
-        aria-label={
-            isCompareSelected
-                ? `Remove ${name} from comparison`
-                : `Add ${name} to comparison`
-        }
-        disabled={isCompareDisabled && !isCompareSelected}
-        onClick={() => onCompareToggle(id)}
-    >
-        {isCompareSelected ? 'Selected for comparison' : 'Compare'}
-    </button>
-)}
+                        <button
+                            type="button"
+                            className={`profile-compare-toggle${
+                                isCompareSelected
+                                    ? ' profile-compare-toggle--selected'
+                                    : ''
+                            }`}
+                            aria-pressed={isCompareSelected}
+                            aria-label={
+                                isCompareSelected
+                                    ? `Remove ${name} from comparison`
+                                    : `Add ${name} to comparison`
+                            }
+                            disabled={isCompareDisabled && !isCompareSelected}
+                            onClick={() => onCompareToggle(id)}
+                        >
+                            {isCompareSelected
+                                ? 'Selected for comparison'
+                                : 'Compare'}
+                        </button>
+                    )}
                 </div>
                 {skills.length > 0 && (
                     <section

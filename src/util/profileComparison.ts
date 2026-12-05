@@ -1,4 +1,3 @@
-
 import tzLookup from 'tz-lookup'
 import Person from '../interfaces/person'
 
@@ -61,9 +60,7 @@ export function getProfileTimezone(
             .formatToParts(date)
             .find((part) => part.type === 'timeZoneName')?.value
 
-        return offset
-            ? `${timezone} (${formatUtcOffset(offset)})`
-            : timezone
+        return offset ? `${timezone} (${formatUtcOffset(offset)})` : timezone
     } catch {
         return country || 'Not available'
     }

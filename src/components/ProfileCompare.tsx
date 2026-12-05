@@ -1,4 +1,3 @@
-
 import React from 'react'
 import Person from '../interfaces/person'
 import Card from './Card'

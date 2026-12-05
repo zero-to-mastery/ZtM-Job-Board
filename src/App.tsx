@@ -108,35 +108,35 @@ function App() {
         [people, criteria]
     )
     const selectedProfiles = useMemo(
-    () =>
-        selectedProfileIds
-            .map((id) => profiles.find((person) => person.id === id))
-            .filter((person): person is Person => person !== undefined),
-    [selectedProfileIds]
-)
+        () =>
+            selectedProfileIds
+                .map((id) => profiles.find((person) => person.id === id))
+                .filter((person): person is Person => person !== undefined),
+        [selectedProfileIds]
+    )
 
-function handleCompareToggle(profileId: string) {
-    if (
-        !selectedProfileIds.includes(profileId) &&
-        selectedProfileIds.length >= MAX_COMPARE_PROFILES
-    ) {
-        setComparisonLimitMessage(
-            `You can compare up to ${MAX_COMPARE_PROFILES} developers at a time.`
+    function handleCompareToggle(profileId: string) {
+        if (
+            !selectedProfileIds.includes(profileId) &&
+            selectedProfileIds.length >= MAX_COMPARE_PROFILES
+        ) {
+            setComparisonLimitMessage(
+                `You can compare up to ${MAX_COMPARE_PROFILES} developers at a time.`
+            )
+            return
+        }
+
+        setComparisonLimitMessage('')
+        setSelectedProfileIds((current) =>
+            toggleProfileComparison(current, profileId)
         )
-        return
     }
 
-    setComparisonLimitMessage('')
-    setSelectedProfileIds((current) =>
-        toggleProfileComparison(current, profileId)
-    )
-}
-
-function clearComparison() {
-    setSelectedProfileIds([])
-    setComparisonLimitMessage('')
-    setIsCompareOpen(false)
-}
+    function clearComparison() {
+        setSelectedProfileIds([])
+        setComparisonLimitMessage('')
+        setIsCompareOpen(false)
+    }
 
     // Any change to search, filters, or sort starts pagination over
     function updateCriteria(
@@ -293,55 +293,65 @@ function clearComparison() {
                             </div>
                         </dl>
                         <div className="profile-compare-entry">
-    <div>
-        <strong>
-            {selectedProfileIds.length} of {MAX_COMPARE_PROFILES} developers
-            selected
-        </strong>
+                            <div>
+                                <strong>
+                                    {selectedProfileIds.length} of{' '}
+                                    {MAX_COMPARE_PROFILES} developers selected
+                                </strong>
 
-        {comparisonLimitMessage && (
-            <p role="status">{comparisonLimitMessage}</p>
-        )}
-    </div>
+                                {comparisonLimitMessage && (
+                                    <p role="status">
+                                        {comparisonLimitMessage}
+                                    </p>
+                                )}
+                            </div>
 
-    <div className="profile-compare-entry__actions">
-        {selectedProfileIds.length > 0 && (
-            <button type="button" onClick={clearComparison}>
-                Clear selection
-            </button>
-        )}
+                            <div className="profile-compare-entry__actions">
+                                {selectedProfileIds.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={clearComparison}
+                                    >
+                                        Clear selection
+                                    </button>
+                                )}
 
-        <button
-            type="button"
-            disabled={selectedProfileIds.length < 2}
-            onClick={() => setIsCompareOpen(true)}
-        >
-            Compare developers
-        </button>
-    </div>
-</div>
+                                <button
+                                    type="button"
+                                    disabled={selectedProfileIds.length < 2}
+                                    onClick={() => setIsCompareOpen(true)}
+                                >
+                                    Compare developers
+                                </button>
+                            </div>
+                        </div>
 
-{isCompareOpen ? (
-    <ProfileCompare
-        persons={selectedProfiles}
-        selectedSkills={criteria.skills}
-        onClear={clearComparison}
-        onBack={() => setIsCompareOpen(false)}
-    />
-) : (
-    <BatchCards
-        persons={filteredPersons}
-        batch={batch}
-        selectedSkills={criteria.skills}
-        selectedProfileIds={selectedProfileIds}
-        comparisonLimitReached={
-            selectedProfileIds.length >= MAX_COMPARE_PROFILES
-        }
-        onCompareToggle={handleCompareToggle}
-        onShowMore={() => setBatch((current) => current + 1)}
-        onClear={() => profileFiltersRef.current?.clearFilters()}
-    />
-)}
+                        {isCompareOpen && selectedProfiles.length >= 2 ? (
+                            <ProfileCompare
+                                persons={selectedProfiles}
+                                selectedSkills={criteria.skills}
+                                onClear={clearComparison}
+                                onBack={() => setIsCompareOpen(false)}
+                            />
+                        ) : (
+                            <BatchCards
+                                persons={filteredPersons}
+                                batch={batch}
+                                selectedSkills={criteria.skills}
+                                selectedProfileIds={selectedProfileIds}
+                                comparisonLimitReached={
+                                    selectedProfileIds.length >=
+                                    MAX_COMPARE_PROFILES
+                                }
+                                onCompareToggle={handleCompareToggle}
+                                onShowMore={() =>
+                                    setBatch((current) => current + 1)
+                                }
+                                onClear={() =>
+                                    profileFiltersRef.current?.clearFilters()
+                                }
+                            />
+                        )}
                     </>
                 )}
             </main>
