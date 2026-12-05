@@ -6,11 +6,11 @@
   "homepage": ".",
   "dependencies": {
     "leaflet": "^1.9.4",
+    "nuqs": "^2.10.2",
     "react": "^19.2.3",
     "react-countup": "^6.5.3",
     "react-dom": "^19.2.3",
     "react-leaflet": "^5.0.0",
-    "react-search-input": "^0.11.3",
     "tachyons": "^4.12.0",
     "tz-lookup": "^6.1.25",
     "webfontloader": "^1.6.28"
