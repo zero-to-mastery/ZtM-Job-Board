@@ -794,3 +794,58 @@ describe('command palette', () => {
         expect(document.activeElement).toBe(trigger)
     })
 })
+
+describe('compare hint', () => {
+    const hintText = 'Select at least 2 developers to compare'
+    const compareButton = () => button('Compare developers')
+    const hint = () => container.querySelector('#profile-compare-hint')
+    function selectForComparison(count: number) {
+        for (let index = 0; index < count; index++) {
+            const toggle = container.querySelector(
+                '.profile-compare-toggle:not(.profile-compare-toggle--selected)'
+            )
+            if (!toggle) throw new Error('Compare toggle not found')
+            click(toggle)
+        }
+    }
+
+    test('shows the hint and links it to the disabled button with nothing selected', () => {
+        render()
+        expect(compareButton().hasAttribute('disabled')).toBe(true)
+        expect(hint().textContent).toBe(hintText)
+        expect(compareButton().getAttribute('aria-describedby')).toBe(
+            'profile-compare-hint'
+        )
+    })
+
+    test('keeps the hint with one developer selected', () => {
+        render()
+        selectForComparison(1)
+        expect(container.textContent).toContain('1 of 3 developers selected')
+        expect(compareButton().hasAttribute('disabled')).toBe(true)
+        expect(hint().textContent).toBe(hintText)
+        expect(compareButton().getAttribute('aria-describedby')).toBe(
+            'profile-compare-hint'
+        )
+    })
+
+    test('hides the hint once two or more developers are selected', () => {
+        render()
+        selectForComparison(2)
+        expect(compareButton().hasAttribute('disabled')).toBe(false)
+        expect(hint()).toBeNull()
+        expect(container.textContent).not.toContain(hintText)
+        expect(compareButton().hasAttribute('aria-describedby')).toBe(false)
+        selectForComparison(1)
+        expect(container.textContent).toContain('3 of 3 developers selected')
+        expect(hint()).toBeNull()
+    })
+
+    test('brings the hint back after the selection is cleared', () => {
+        render()
+        selectForComparison(2)
+        click(button('Clear selection'))
+        expect(hint().textContent).toBe(hintText)
+        expect(compareButton().hasAttribute('disabled')).toBe(true)
+    })
+})

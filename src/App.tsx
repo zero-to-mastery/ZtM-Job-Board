@@ -115,6 +115,8 @@ function App() {
         [selectedProfileIds]
     )
 
+    const canCompare = selectedProfileIds.length >= 2
+
     function handleCompareToggle(profileId: string) {
         const next = toggleProfileComparison(selectedProfileIds, profileId)
 
@@ -312,11 +314,25 @@ function App() {
 
                                 <button
                                     type="button"
-                                    disabled={selectedProfileIds.length < 2}
+                                    disabled={!canCompare}
+                                    aria-describedby={
+                                        canCompare
+                                            ? undefined
+                                            : 'profile-compare-hint'
+                                    }
                                     onClick={() => setIsCompareOpen(true)}
                                 >
                                     Compare developers
                                 </button>
+
+                                {!canCompare && (
+                                    <p
+                                        id="profile-compare-hint"
+                                        className="profile-compare-entry__hint"
+                                    >
+                                        Select at least 2 developers to compare
+                                    </p>
+                                )}
                             </div>
                         </div>
 
