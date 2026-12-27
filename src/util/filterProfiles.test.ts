@@ -226,6 +226,8 @@ describe('role families', () => {
         ['Mobile Dev', ['Mobile Developer']],
         ['Android Dev', ['Mobile Developer']],
         ['iOS Dev', ['Mobile Developer']],
+        ['Ios Swift Developer', ['Mobile Developer']],
+        ['Swift Developer', ['Other roles']],
         ['React Native Dev', ['Mobile Developer']],
         ['Flutter Dev', ['Mobile Developer']],
         ['Mobile App Dev', ['Mobile Developer']],

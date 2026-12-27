@@ -166,7 +166,7 @@ const roleFamilies: [string, RegExp][] = [
     ],
     [
         'Mobile Developer',
-        /\b(?:mobile|android|ios|react native|flutter)(?: app)? (?:developer|engineer|dev)\b/,
+        /\b(?:mobile|android|ios(?: swift)?|react native|flutter)(?: app)? (?:developer|engineer|dev)\b/,
     ],
     ['Game Developer', /\b(?:game|unity|unreal) (?:developer|engineer)\b/],
     ['Data Scientist', /\bdata scientist\b/],
