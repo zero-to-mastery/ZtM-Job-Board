@@ -154,15 +154,15 @@ export const jobTitleKey = (title: string) =>
 const roleFamilies: [string, RegExp][] = [
     [
         'Frontend Developer',
-        /\bfrontend(?: [\w.+#-]+){0,3} (?:developer|engineer|dev)\b/,
+        /\bfrontend(?: [\w.+#-]+){0,3}[ -](?:developer|engineer|dev)\b/,
     ],
     [
         'Backend Developer',
-        /\bbackend(?: [\w.+#-]+){0,3} (?:developer|engineer|dev)\b/,
+        /\bbackend(?: [\w.+#-]+){0,3}[ -](?:developer|engineer|dev)\b/,
     ],
     [
         'Full Stack Developer',
-        /\b(?:full stack|mern|mean|mevn)(?: [\w.+#-]+){0,3} (?:developer|engineer|dev)\b/,
+        /\b(?:full stack|mern|mean|mevn)(?: [\w.+#-]+){0,3}[ -](?:developer|engineer|dev)\b/,
     ],
     [
         'Mobile Developer',

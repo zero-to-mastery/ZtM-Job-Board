@@ -140,6 +140,14 @@ describe('role families', () => {
     })
 
     test.each<[string, string[]]>([
+        ['Front-End-Developer', ['Frontend Developer']],
+        ['Back-End-Engineer', ['Backend Developer']],
+        ['Full-Stack-Dev', ['Full Stack Developer']],
+        [
+            'Software-Developer, Python-Developer, Full-Stack-Developer',
+            ['Full Stack Developer', 'Software Developer'],
+        ],
+        ['Full-Stack-Development', ['Other roles']],
         ['Software Engineer', ['Software Developer']],
         ['Software Developer', ['Software Developer']],
         ['Full Stack Web Developer', ['Full Stack Developer', 'Web Developer']],
