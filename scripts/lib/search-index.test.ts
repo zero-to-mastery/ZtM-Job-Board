@@ -29,6 +29,38 @@ describe('buildSearchIndex', () => {
             'creme',
         ])
     })
+    test('preserves programming language symbols during tokenization', () => {
+        expect(tokenizeSearchText('C++ C# F# Developer')).toEqual([
+            'c++',
+            'c#',
+            'f#',
+            'developer',
+        ])
+    })
+
+    test('ignores standalone programming language symbols', () => {
+        expect(tokenizeSearchText('+++ ###')).toEqual([])
+    })
+
+    test('continues splitting ordinary punctuation', () => {
+        expect(tokenizeSearchText('React+Node, Front-end')).toEqual([
+            'react',
+            'node',
+            'front',
+            'end',
+        ])
+    })
+
+    test('indexes programming language titles separately', () => {
+        const index = buildSearchIndex([
+            { id: '1', jobTitle: 'C Developer' },
+            { id: '2', jobTitle: 'C++ Developer' },
+            { id: '3', jobTitle: 'C# Developer' },
+        ])
+        expect(index['c']).toEqual(['1'])
+        expect(index['c++']).toEqual(['2'])
+        expect(index['c#']).toEqual(['3'])
+    })
 
     test('indexes searchable fields against profile IDs', () => {
         const index = buildSearchIndex(persons)

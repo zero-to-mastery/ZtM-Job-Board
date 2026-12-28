@@ -14,12 +14,13 @@ interface SearchablePerson {
 }
 
 export function tokenizeSearchText(value: string): string[] {
-    return value
-        .toLowerCase()
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .split(/[^\p{L}\p{N}]+/u)
-        .filter(Boolean)
+    return (
+        value
+            .toLowerCase()
+            .normalize('NFKD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .match(/c\+\+|[cf]#|[\p{L}\p{N}]+/gu) ?? []
+    )
 }
 
 export function getSearchableTokens(person: SearchablePerson): Set<string> {
