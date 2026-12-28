@@ -231,22 +231,13 @@ describe('role families', () => {
         ['React Native Dev', ['Mobile Developer']],
         ['Flutter Dev', ['Mobile Developer']],
         ['Mobile App Dev', ['Mobile Developer']],
-        [
-            'Front-End Web Dev',
-            ['Frontend Developer', 'Web Developer'],
-        ],
-        [
-            'Full-Stack Web Dev',
-            ['Full Stack Developer', 'Web Developer'],
-        ],
+        ['Front-End Web Dev', ['Frontend Developer', 'Web Developer']],
+        ['Full-Stack Web Dev', ['Full Stack Developer', 'Web Developer']],
         [
             'Full Stack Web Developer & iOS Dev',
             ['Full Stack Developer', 'Mobile Developer', 'Web Developer'],
         ],
-        [
-            'Graphic designer | Junior web dev',
-            ['Designer', 'Web Developer'],
-        ],
+        ['Graphic designer | Junior web dev', ['Designer', 'Web Developer']],
         ['Web Development', ['Other roles']],
         ['Mobile Development', ['Other roles']],
         ['Aspiring Web Dev', ['Other roles']],
@@ -535,11 +526,18 @@ describe('text search', () => {
         expect(search('   ')).toEqual(['1', '2', '3', '4'])
     })
 
-    test('ignores punctuation and never interprets regular expression syntax', () => {
-        expect(search('c++')).toEqual(search('c'))
+    test('ignores ordinary punctuation and never interprets regular expression syntax', () => {
         expect(search('^ada')).toEqual(search('ada'))
         expect(search('.')).toEqual([])
         expect(search('(')).toEqual([])
+    })
+
+    test('preserves programming language symbols in search queries', () => {
+        expect(search('c++')).toEqual(['3'])
+        expect(search('C++')).toEqual(['3'])
+        expect(search('c#')).toEqual([])
+        expect(search('+++')).toEqual([])
+        expect(search('###')).toEqual([])
     })
 
     test('does not search skills, email or links', () => {
@@ -552,5 +550,33 @@ describe('text search', () => {
         expect(search('linus')).toEqual(['3'])
         expect(search('linus finland')).toEqual(['3'])
         expect(search('paris')).toEqual(['4'])
+    })
+})
+
+describe('programming language search', () => {
+    const profiles = [
+        profile('1', 'Alex', [], 'Canada', 'C Developer'),
+        profile('2', 'Jordan', [], 'Canada', 'C++ Developer'),
+        profile('3', 'Taylor', [], 'Canada', 'C# Developer'),
+        profile('4', 'Morgan', [], 'Canada', 'F# Developer'),
+    ]
+
+    const search = (text: string) =>
+        filterProfiles(profiles, { ...emptyCriteria, search: text }).map(
+            (person) => person.id
+        )
+
+    test.each([
+        ['C++', '2'],
+        ['c++ developer', '2'],
+        ['C#', '3'],
+        ['c# developer', '3'],
+        ['F#', '4'],
+    ])('matches %s without unrelated profiles', (query, id) => {
+        expect(search(query)).toEqual([id])
+    })
+
+    test('preserves partial text matching', () => {
+        expect(search('dev')).toEqual(['1', '2', '3', '4'])
     })
 })
