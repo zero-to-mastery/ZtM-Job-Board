@@ -116,3 +116,52 @@ describe('Unicode search tokens', () => {
         })
     })
 })
+
+describe('compound job title indexing', () => {
+    test.each([
+        ['Front End Developer', 'frontend'],
+        ['Front-End Developer', 'frontend'],
+        ['Back End Engineer', 'backend'],
+        ['Back-End Developer', 'backend'],
+        ['Full Stack Developer', 'fullstack'],
+        ['Full-Stack Engineer', 'fullstack'],
+        ['FRONT END Developer', 'frontend'],
+        ['Full   Stack Developer', 'fullstack'],
+    ])('indexes %s with the compound token %s', (jobTitle, token) => {
+        const index = buildSearchIndex([{ id: '1', jobTitle }])
+
+        expect(index[token]).toEqual(['1'])
+    })
+
+    test('preserves individual job title tokens', () => {
+        const index = buildSearchIndex([
+            { id: '1', jobTitle: 'Front-End Developer' },
+        ])
+
+        expect(index.front).toEqual(['1'])
+        expect(index.end).toEqual(['1'])
+        expect(index.developer).toEqual(['1'])
+        expect(index.frontend).toEqual(['1'])
+    })
+
+    test('does not create compound aliases from names or locations', () => {
+        const index = buildSearchIndex([
+            {
+                id: '1',
+                name: 'Front End',
+                location: { city: 'Full Stack' },
+            },
+        ])
+
+        expect(index.frontend).toBeUndefined()
+        expect(index.fullstack).toBeUndefined()
+    })
+
+    test('does not combine unrelated job title words', () => {
+        const index = buildSearchIndex([
+            { id: '1', jobTitle: 'Front Office End User Support' },
+        ])
+
+        expect(index.frontend).toBeUndefined()
+    })
+})
