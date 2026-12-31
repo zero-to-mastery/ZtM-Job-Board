@@ -580,3 +580,58 @@ describe('programming language search', () => {
         expect(search('dev')).toEqual(['1', '2', '3', '4'])
     })
 })
+
+describe('compound job title search', () => {
+    const profiles = [
+        profile('1', 'Alex', [], 'Canada', 'Frontend Developer'),
+        profile('2', 'Jordan', [], 'Canada', 'Front End Developer'),
+        profile('3', 'Taylor', [], 'Canada', 'Front-End Developer'),
+        profile('4', 'Morgan', [], 'Canada', 'Back End Engineer'),
+        profile('5', 'Sam', [], 'Canada', 'Back-End Developer'),
+        profile('6', 'Jamie', [], 'Canada', 'Full Stack Developer'),
+        profile('7', 'Chris', [], 'Canada', 'Full-Stack Engineer'),
+        profile('8', 'Robin', [], 'Canada', 'Data Analyst'),
+    ]
+
+    const search = (text: string) =>
+        filterProfiles(profiles, {
+            ...emptyCriteria,
+            search: text,
+        }).map((person) => person.id)
+
+    test.each([
+        'frontend',
+        'front end',
+        'front-end',
+        'FRONTEND',
+        'Frontend Developer',
+    ])('matches equivalent frontend titles for %s', (query) => {
+        expect(search(query)).toEqual(['1', '2', '3'])
+    })
+
+    test.each(['backend', 'back end', 'back-end'])(
+        'matches equivalent backend titles for %s',
+        (query) => {
+            expect(search(query)).toEqual(['4', '5'])
+        }
+    )
+
+    test.each(['fullstack', 'full stack', 'full-stack'])(
+        'matches equivalent full stack titles for %s',
+        (query) => {
+            expect(search(query)).toEqual(['6', '7'])
+        }
+    )
+
+    test('combines compound job titles with developer names', () => {
+        expect(search('Jordan Frontend Developer')).toEqual(['2'])
+    })
+
+    test('preserves partial job title searches', () => {
+        expect(search('front')).toEqual(['1', '2', '3'])
+    })
+
+    test('excludes unrelated job titles', () => {
+        expect(search('frontend analyst')).toEqual([])
+    })
+})

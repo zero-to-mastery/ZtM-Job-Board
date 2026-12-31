@@ -32,11 +32,20 @@ export function getSearchableTokens(person: SearchablePerson): Set<string> {
         person.location?.country,
     ]
 
-    return new Set(
+    const tokens = new Set(
         fields
             .filter((field): field is string => typeof field === 'string')
             .flatMap(tokenizeSearchText)
     )
+
+    // Preserve individual tokens while supporting compound job title searches.
+    const title = person.jobTitle ?? ''
+
+    if (/\bfront[-\s]+end\b/i.test(title)) tokens.add('frontend')
+    if (/\bback[-\s]+end\b/i.test(title)) tokens.add('backend')
+    if (/\bfull[-\s]+stack\b/i.test(title)) tokens.add('fullstack')
+
+    return tokens
 }
 
 export function buildSearchIndex(
