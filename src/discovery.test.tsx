@@ -738,6 +738,59 @@ describe('command palette', () => {
         pressKey({ key: 'Enter' }, paletteInput())
     }
 
+    test.each([
+        ['dropdown', 'skill=react'],
+        ['palette', 'skill=+rEaCt+&skill=REACT'],
+    ])(
+        'removes a shared skill in one click from the %s',
+        async (control, query) => {
+            const onUrlUpdate = vi.fn()
+            render(<App />, `?${query}&sort=name-asc`, onUrlUpdate)
+            expect(resultCount()).toContain('17 matching developers')
+            click(button('Required skills (1)'))
+            expect(checkbox('React').checked).toBe(true)
+            expect(onUrlUpdate).not.toHaveBeenCalled()
+
+            if (control === 'palette') {
+                openPalette()
+                type(paletteInput(), 'react')
+                const option = palette().querySelector('[role="option"]')
+                expect(option.textContent).toContain('React')
+                expect(option.textContent).toContain('Selected')
+                click(option)
+                click(button('Required skills'))
+            } else {
+                click(checkbox('React'))
+            }
+
+            expect(checkbox('React').checked).toBe(false)
+            expect(resultCount()).toContain('18 matching developers')
+            await act(async () => {
+                await vi.waitFor(() =>
+                    expect(onUrlUpdate).toHaveBeenCalledTimes(1)
+                )
+            })
+            const { searchParams } = onUrlUpdate.mock.calls[0][0]
+            expect(searchParams.has('skill')).toBe(false)
+            expect(searchParams.get('sort')).toBe('name-asc')
+        }
+    )
+
+    test('keeps distinct unknown shared skills removable', () => {
+        render(<App />, '?skill=React.js&skill=Rust&skill=react')
+        click(button('Required skills (3)'))
+        expect(checkbox('React').checked).toBe(true)
+        for (const skill of ['React.js', 'Rust']) {
+            expect(resultCount()).toContain('0 matching developers')
+            click(
+                container.querySelector(
+                    `[aria-label="Remove required skill ${skill}"]`
+                )
+            )
+        }
+        expect(resultCount()).toContain('17 matching developers')
+    })
+
     test('a skill picked in the palette updates the shared count and dropdown', () => {
         render()
         pick('typescript')
