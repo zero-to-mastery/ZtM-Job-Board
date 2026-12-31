@@ -33,7 +33,7 @@ import {
     ProfileCriteria,
     SortOption,
 } from './util/filterProfiles'
-import { normalizeSkills } from './util/skills'
+import { normalizeSkills, skillKey } from './util/skills'
 import './styles/DeveloperDiscovery.scss'
 import CountUp from 'react-countup'
 import { getCountryOptions } from './util/personCountries'
@@ -50,6 +50,8 @@ const jobTitles = getJobTitleOptions(profiles)
 const skills = normalizeSkills(
     profiles.flatMap((person) => person.skills || [])
 ).sort((a, b) => a.localeCompare(b))
+
+const skillLabels = new Map(skills.map((skill) => [skillKey(skill), skill]))
 
 const style: React.CSSProperties = {
     padding: '1rem',
@@ -71,11 +73,20 @@ function toggleSelection(current: string[], value: string) {
 
 function App() {
     const profileFiltersRef = useRef<{ clearFilters: () => void } | null>(null)
-    const [criteria, setCriteria] = useQueryStates(profileQueryParsers, {
+    const [query, setCriteria] = useQueryStates(profileQueryParsers, {
         urlKeys: profileQueryUrlKeys,
         history: 'replace',
         clearOnDefault: true,
     })
+    const criteria = useMemo(
+        () => ({
+            ...query,
+            skills: normalizeSkills(query.skills).map(
+                (skill) => skillLabels.get(skillKey(skill)) ?? skill
+            ),
+        }),
+        [query]
+    )
     const [batch, setBatch] = useState(1)
     const [selectedProfileIds, setSelectedProfileIds] = useState<string[]>([])
     const [isCompareOpen, setIsCompareOpen] = useState(false)
